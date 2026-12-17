@@ -1,6 +1,6 @@
 # formex-presskit
 
-Site officiel et press kit de **FORMEX**, DJ Hardcore basé à Lille.
+Site officiel (vitrine) de **FORMEX**, DJ Hardcore basé à Lille.
 
 En ligne sur **https://formexhardcore.com**
 
@@ -40,27 +40,20 @@ Penser à **Ctrl+F5** pour contourner le cache du navigateur au moment de vérif
 
 ```
 ├── index.html          accueil
-├── presskit.html       press kit, en noindex, envoyé par lien
 ├── 404.html            vraie page 404
 ├── assets/
-│   ├── css/style.css   feuille unique, partagée par les trois pages
-│   ├── js/main.js      script unique, partagé par les trois pages
+│   ├── css/style.css   feuille unique, partagée par les pages
+│   ├── js/main.js      script unique, partagé par les pages
 │   ├── img/            images du site, WebP avec repli JPEG
 │   └── video/          boucles du hero, une version mobile et une desktop
 ├── _headers            en-têtes de sécurité, lu par Cloudflare Pages
 ├── og.jpg              aperçu social de l'accueil, 1200x630
-├── og-presskit.jpg     aperçu social du press kit
 ├── favicon.ico / .png, apple-touch-icon.png
-├── FORMEX_Presskit_2026.pdf
-├── FORMEX_Technical_Rider.pdf
-└── landing-simple.html ancienne landing d'avant juin 2026, conservée
 ```
 
 **Sections de l'accueil** : hero, 01 agenda, 02 sons, 03 bio, 04 live, 05 réseaux, pied de page.
 
-**Sections du press kit** : hero, 01 textes, 02 visuels, 03 écoute, 04 technique, 05 contact et 06 téléchargements.
-
-Le site est **bilingue français et anglais** sur les trois pages. Détection sur la langue du navigateur au premier passage, choix mémorisé ensuite. Le français reste la version canonique.
+Le site est **bilingue français et anglais** sur toutes les pages. Détection sur la langue du navigateur au premier passage, choix mémorisé ensuite. Le français reste la version canonique.
 
 ---
 
@@ -78,10 +71,10 @@ Le site est **bilingue français et anglais** sur les trois pages. Détection su
 
 | URL | Comportement |
 |---|---|
-| https://presskit.formexhardcore.com | redirection 301 vers le PDF du press kit |
-| https://rider.formexhardcore.com | redirection 301 vers le PDF du rider |
+| https://presskit.formexhardcore.com | redirige vers l'accueil (le press kit est géré par Bleu Nuit) |
+| https://rider.formexhardcore.com | redirige vers l'accueil (le rider est géré par Bleu Nuit) |
 
-Mécanisme, un CNAME **proxifié** (nuage orange obligatoire) plus une Redirect Rule Cloudflare. Ces liens circulent dans les mails de booking, **ne pas les casser**.
+Mécanisme, un CNAME **proxifié** (nuage orange obligatoire) plus une Redirect Rule Cloudflare. Depuis décembre 2026, le press kit et le rider ne sont plus publics : ils sont gérés par l'agence Bleu Nuit. Les anciennes URL (`/presskit`, PDF) renvoient vers l'accueil via `_redirects`.
 
 ---
 
